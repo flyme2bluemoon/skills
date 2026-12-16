@@ -1,0 +1,4 @@
+interface:
+  display_name: "Benchmark Checklist"
+  short_description: "Verify the evidence behind performance claims"
+  default_prompt: "Use $pstack-benchmark-checklist to check this benchmark for noise, skipped work, and unfair comparisons."

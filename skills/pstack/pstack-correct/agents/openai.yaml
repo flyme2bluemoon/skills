@@ -1,0 +1,4 @@
+interface:
+  display_name: "Correct"
+  short_description: "Prevent recurring mistakes in a repository"
+  default_prompt: "Use $pstack-correct to identify recurring mistakes here and prevent them with checks that catch past failures."

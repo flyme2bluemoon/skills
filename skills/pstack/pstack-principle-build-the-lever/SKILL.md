@@ -1,16 +1,13 @@
 ---
 name: pstack-principle-build-the-lever
-description: Choose reusable automation for repetitive transformations or checks that need deterministic, rerunnable evidence.
+description: "Apply to any non-trivial work, not just bulk work: edits, migrations, analyses, checks. Build the tool that does it or proves it (codemod, script, generator, or a skill your subagents follow) instead of working by hand. The tool is the artifact a reviewer can rerun."
 ---
 
-# Build the lever
+# Build the Lever
 
-Use a script, codemod, generator, or existing tool when it makes the work more reliable or easier to repeat and review.
+When the work isn't trivial, build the tool that does it (a codemod, script, generator, or rerunnable check) instead of doing it by hand. The bar is triviality, not repetition. Skip the tool only for a couple of obvious edits.
 
-Prefer an existing command when it already does the job. Build a small tool when repeated edits share a mechanical recipe, an analysis must cover many inputs, or a one-off comparison needs reproducible evidence. Direct edits and inspection are appropriate when automation would add more maintenance than confidence.
-
-For a transformation, try a representative unit before applying it broadly. Make reruns safe, show the resulting diff, and verify the intended behavior. Keep the tool when future work or review needs it; a temporary helper is enough for session-only work.
-
-When delegating repeated work, share a common procedure and isolate write ownership. Use deterministic automation instead of delegation when it can perform the whole transformation reliably.
-
-Finish when the requested result is verified and any retained tool has a clear way to rerun it. Producing a new file is not itself evidence that automation was useful.
+- Do the first unit by hand, then build the tool and prove it by rerunning it on that unit. Make it safe to rerun.
+- A deterministic tool beats fan-out. When you do fan out, write the recipe, the verification contract, and the fences as one skill the delegates read and cannot edit.
+- Applying this produces a file. No script, codemod, generator, or delegate skill in the diff means you didn't apply it. Commit it when the work outlives the session.
+- Build the smallest script that does or proves the job, never a framework.

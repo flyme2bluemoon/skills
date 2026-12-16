@@ -1,0 +1,4 @@
+interface:
+  display_name: "Catch Up"
+  short_description: "Update active work or close obsolete PRs and issues"
+  default_prompt: "Use $catch-up to check whether this thread's work is still needed, update it or close it out, and summarize the outcome."

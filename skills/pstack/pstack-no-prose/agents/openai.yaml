@@ -1,0 +1,4 @@
+interface:
+  display_name: "No Prose"
+  short_description: "Test which agent instructions improve outcomes"
+  default_prompt: "Use $pstack-no-prose to audit these instructions and test which guidance agents need."

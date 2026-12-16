@@ -1,0 +1,4 @@
+interface:
+  display_name: "In Your Own Words"
+  short_description: "Restate the goal and the underlying problem"
+  default_prompt: "Use $pstack-in-your-own-words to explain what you think I want and why."

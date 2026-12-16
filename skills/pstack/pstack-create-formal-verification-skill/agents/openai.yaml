@@ -1,0 +1,4 @@
+interface:
+  display_name: "Create Formal Verification Skill"
+  short_description: "Build a project skill to verify a critical property"
+  default_prompt: "Use $pstack-create-formal-verification-skill to verify a critical property in this project and leave a skill that can rerun the check."

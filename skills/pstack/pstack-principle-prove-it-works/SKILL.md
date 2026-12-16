@@ -1,16 +1,10 @@
 ---
 name: pstack-principle-prove-it-works
-description: Choose direct evidence when a completion claim depends on runtime behavior, integration, or a delegated artifact.
+description: "Apply after completing a task, before declaring done. Verify against the real artifact (run the feature, read the actual value, inspect the diff), not a proxy, self-report, or 'it compiles.'"
 ---
 
-# Prove it works
+# Prove It Works
 
-Match evidence to the claim. A build checks compilation; a working feature requires evidence from its behavior. Inspect delegated artifacts directly before relying on a delegate's summary.
+Verify every output by checking the real thing directly: run the feature, read the actual value, inspect the diff. Proxies (file mtimes, self-reports, cached output, "it compiles") do not count. When a check fails, suspect the observation method before the system.
 
-Use the smallest check that covers the changed behavior and relevant failure modes. For an integration change, exercise the affected communication path. For a document edit, inspect the saved content, references, and diff. For live state, read the actual value or process rather than inferring it from timestamps or cached output.
-
-Use existing checks first. Add a rerunnable check when the comparison is complex or likely to recur. Complete required project checks, then stop testing once the relevant evidence passes. Broaden or repeat checks when changes, failures, or unresolved risks justify it.
-
-If verification fails, distinguish a defect in the result from a defect in the observation method. Fix failures caused by the requested change and rerun affected checks. If a check is unavailable, report what remains unverified and why.
-
-Finish by stating what was checked and what that evidence establishes. Static checks of a prompt's structure do not establish how well a model will follow it.
+Script the check when you can. A deterministic script that reruns the comparison beats a one-time look. Keep its output where the human can see it, and commit it only when the trail must be auditable later.

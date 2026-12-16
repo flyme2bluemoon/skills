@@ -1,0 +1,4 @@
+interface:
+  display_name: "Ketchup"
+  short_description: "Recap what changed and what needs a decision"
+  default_prompt: "Use $pstack-ketchup to summarize progress since my last message and list the decisions waiting for me."

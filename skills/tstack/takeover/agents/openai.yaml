@@ -1,0 +1,4 @@
+interface:
+  display_name: "Takeover"
+  short_description: "Continue existing work and preserve contributor credit"
+  default_prompt: "Use $takeover to finish this work and preserve credit for the original contributors."

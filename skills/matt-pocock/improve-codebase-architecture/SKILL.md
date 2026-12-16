@@ -11,7 +11,7 @@ Surface architectural friction and propose **deepening opportunities**: refactor
 This survey is informed by the project's domain model and built on a shared design vocabulary:
 
 - Call the Skill tool with "codebase-design" for the architecture vocabulary (**module**, **interface**, **depth**, **seam**, **adapter**, **leverage**, **locality**) and its principles (the deletion test, "the interface is the test surface", "one adapter = hypothetical seam, two = real"). Use these terms exactly in every suggestion, and don't drift into "component," "service," "API," or "boundary."
-- The domain language in `CONTEXT.md` gives names to good seams.
+- The domain language in `GLOSSARY.md` (routed via `GLOSSARY-MAP.md` when present) gives names to good seams.
 
 ## Process
 
@@ -22,9 +22,9 @@ This survey is informed by the project's domain model and built on a shared desi
 - If the user named a direction (a module, a subsystem, a pain point), take it, and skip the inference below.
 - Otherwise, walk back a good stretch of the commit history (`git log --oneline`) to find the codebase's hot spots, the files and areas that keep coming up, and let those paths pull your attention first. If the changes are scattered with no clear hot spot, widen the net.
 
-Read the project's domain glossary (`CONTEXT.md`) first when it exists.
+Read the project's domain glossary first when it exists: check `GLOSSARY-MAP.md` at the repository root to locate the relevant `GLOSSARY.md`, or read `GLOSSARY.md` directly.
 
-Walk the codebase using the agent's available exploration tools. Delegate independent areas when the environment supports delegation and the scope warrants it; otherwise explore directly. Note where you experience friction:
+Then spawn a sub-agent with a fresh context window to walk the codebase. Don't follow rigid heuristics; explore organically and note where you experience friction:
 
 - Where does understanding one concept require bouncing between many small modules?
 - Where are modules **shallow**, with an interface nearly as complex as the implementation?
@@ -51,19 +51,21 @@ For each candidate, render a card with:
 
 End the report with a **Top recommendation** section: which candidate you'd tackle first and why.
 
-**Use `CONTEXT.md` vocabulary for the domain, and the `codebase-design` vocabulary for the architecture.** If `CONTEXT.md` defines "Order," talk about "the Order intake module," not "the FooBarHandler," and not "the Order service."
+**Use `GLOSSARY.md` vocabulary for the domain, and the `codebase-design` skill's vocabulary for the architecture.** If `GLOSSARY.md` defines "Order," talk about "the Order intake module," not "the FooBarHandler," and not "the Order service."
 
 Do NOT propose interfaces yet. After the report is written, give the user its resolved path and ask: "Which of these would you like to explore?"
 
 ### 3. Grilling loop
 
-Once the user picks a candidate, call the Skill tool with "grilling" to walk the decision tree with them: constraints, dependencies, the shape of the deepened module, what sits behind the seam, what tests survive.
+Once the user picks a candidate, call the Skill tool twice, for "grilling" and "domain-modeling". Walk the decision tree with them: constraints, dependencies, the shape of the deepened module, what sits behind the seam, what tests survive.
 
-When `CONTEXT.md` exists, call the Skill tool with "domain-modeling" to keep it current as decisions crystallize:
+When an applicable `GLOSSARY.md` exists (directly or via `GLOSSARY-MAP.md`), keep it current inline as decisions crystallize:
 
-- **Naming a deepened module after a concept not in `CONTEXT.md`?** Add the term to the existing `CONTEXT.md`.
-- **Sharpening a fuzzy term during the conversation?** Update `CONTEXT.md` right there.
+- **Naming a deepened module after a concept not in `GLOSSARY.md`?** Add the term to the existing `GLOSSARY.md`.
+- **Sharpening a fuzzy term during the conversation?** Update the existing `GLOSSARY.md` right there.
 
-When `CONTEXT.md` does not exist, keep settled domain language in the conversation.
+This workflow never creates a glossary or changes the map. If no applicable glossary exists, keep settled domain language in the conversation.
 
-When the user wants to explore alternative interfaces for the deepened module, call the Skill tool with "codebase-design" and use its bundled design-it-twice workflow.
+When the user wants to explore alternative interfaces for the deepened module, call the Skill tool with "codebase-design" and use its design-it-twice parallel sub-agent pattern.
+
+Stop after comparing designs. Leave implementation for a separate task.

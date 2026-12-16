@@ -15,8 +15,6 @@ const DEFAULT_TARGETS = [
   "unslop",
 ];
 
-const UNSLOP_DESCRIPTION =
-  "description: Cut AI tells from any writing. Must always apply.";
 const ADAPTED_UNSLOP_DESCRIPTION =
   "description: Edit substantive human-facing prose to remove AI writing patterns while preserving meaning and tone.";
 
@@ -36,7 +34,7 @@ function adaptMarkdown(source: string, target: string, local: string): string {
       if (line === `name: ${target}`) {
         return `name: ${local}`;
       }
-      if (line === UNSLOP_DESCRIPTION) {
+      if (target === "unslop" && line.startsWith("description: ")) {
         return ADAPTED_UNSLOP_DESCRIPTION;
       }
       return line.replaceAll("](../principle-", "](../pstack-principle-");

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Statechart"
+  short_description: "Check and visualize TLA+ models or Lean proofs"
+  default_prompt: "Use $pstack-statechart to check this model or proof and explain the resulting diagram."

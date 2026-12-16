@@ -1,0 +1,4 @@
+interface:
+  display_name: "Sharpen"
+  short_description: "Improve a task prompt without expanding its scope"
+  default_prompt: "Use $pstack-sharpen to rewrite this prompt with a clearer method and a way to verify the result."

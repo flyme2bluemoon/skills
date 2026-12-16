@@ -1,0 +1,4 @@
+interface:
+  display_name: "Explain the Number"
+  short_description: "Check what a measurement actually shows"
+  default_prompt: "Use $pstack-principle-explain-the-number to check this result against the run data and explain what limits it."

@@ -1,14 +1,14 @@
 ---
 name: pstack-principle-attack-the-premise
-description: Reassess a shared assumption when repeated fixes fail the same check.
+description: "Apply when two or more fixes that share one premise have failed the same gate. Write the premise down and test it directly before you write another fix that assumes it."
 ---
 
-# Attack the premise
+# Attack the Premise
 
-When repeated fixes based on the same assumption fail, state that assumption and identify an observation that could disprove it before attempting another fix.
+When two or more fixes that share one premise have failed the same gate, suspect the premise, not the fixes.
 
-Choose the observation for the actual failure. For uneven load or resource ownership, measure the distribution across actors and inspect how roles are assigned. For other failures, inspect the relevant input, state transition, dependency, or contract. Build a rerunnable measurement when the result needs comparison across runs.
+- Write the premise down: the one sentence every failed fix assumed.
+- Test it before the next fix. Find an observation that would come out differently if the premise were false, and make it. Look at how the failures are distributed, not only at how large they are.
+- If the evidence contradicts the premise, look for what the failures share that it did not predict. If one part always lands on the losing side, change what puts it there instead of adding a mechanism that cleans up after it.
 
-Interpret the evidence narrowly. An even distribution can rule out a particular imbalance; it does not prove every assumption correct. If role assignment causes the defect, consider changing ownership or assignment rather than repeatedly compensating for it.
-
-Resume implementation when the evidence supports a revised explanation or identifies the next discriminating check. Keep the premise and findings in the conversation unless the project already has a suitable record.
+Do not start the next fix before the premise is written down and tested.

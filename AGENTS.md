@@ -16,8 +16,8 @@
 For adapted skills, a paper trail means durable working context, decisions, or specifications that the skill writes alongside its primary output. The approved paper trail is:
 
 - `AGENTS.md` for agent instructions. `CLAUDE.md` includes this file, so `AGENTS.md` is the source of truth.
-- `CONTEXT.md` for project or domain context.
-  - `CONTEXT-MAP.md` for routing agents to the relevant `CONTEXT.md` when a repository has more than one context.
+- `GLOSSARY.md` for the project's domain language.
+  - `GLOSSARY-MAP.md` for routing agents to the relevant `GLOSSARY.md` when a repository has more than one bounded context.
 
 These approaches are deferred. Do not use them by default, but they are not permanently rejected:
 

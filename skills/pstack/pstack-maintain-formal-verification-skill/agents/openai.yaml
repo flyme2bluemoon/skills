@@ -1,0 +1,4 @@
+interface:
+  display_name: "Maintain Formal Verification Skill"
+  short_description: "Check formal models against the current code"
+  default_prompt: "Use $pstack-maintain-formal-verification-skill to update the verification for recent code changes and distinguish model drift from bugs."

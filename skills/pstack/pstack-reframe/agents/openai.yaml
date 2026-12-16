@@ -1,0 +1,4 @@
+interface:
+  display_name: "Reframe"
+  short_description: "Find expert terminology for a problem"
+  default_prompt: "Use $pstack-reframe to explain the relevant terminology and rewrite my description using it."

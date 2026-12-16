@@ -27,13 +27,13 @@ Use this format:
 ➡️ <recommended answer with brief reasoning>
 ```
 
-Give a concrete recommendation for every question. The user makes the final decision. When the user is unsure, compare the viable choices, test them with concrete scenarios, and make a stronger recommendation. Leave the decision unresolved if the user still cannot choose.
+Give a concrete recommendation for every question, and word each question so "yes" accepts your recommended answer. The user makes the final decision. When the user is unsure, compare the viable choices, test them with concrete scenarios, and make a stronger recommendation. Leave the decision unresolved if the user still cannot choose.
 
 After each round, recompute the frontier from the user's answers. When an answer changes an earlier decision, reopen every dependent decision whose answer may no longer hold.
 
 ## Find facts
 
-Investigate facts that the environment or available tools can establish. Do not ask the user to perform research the agent can do. Use parallel tool calls or delegation when they are supported and useful, but keep the interview usable without subagents. Treat a running investigation as an unresolved prerequisite and continue with the rest of the frontier.
+Investigate facts that the environment or available tools can establish. Do not ask the user to perform research the agent can do. Use ordinary tools, parallel tool calls, or subagents with a fresh context window when they are supported and useful, but keep the interview usable without subagents. Finish relevant fact-finding before presenting the round instead of asking questions while research is still running.
 
 Ask the user for decisions and for knowledge that only they can supply. Never turn an agent recommendation into a settled decision without the user's answer.
 
@@ -43,7 +43,7 @@ Use no fixed question limit. Continue until no relevant branch remains silently 
 
 ## Finish the session
 
-When the frontier is empty, summarize:
+When the frontier is empty and all needed facts have been verified, summarize:
 
 - the objective;
 - settled decisions;
@@ -53,9 +53,9 @@ When the frontier is empty, summarize:
 
 Ask the user to confirm that you have reached a shared understanding. The session is complete only after that confirmation.
 
-If the user asks to stop while the frontier is not empty, determine whether they want to accept the partial result or discard the session:
+If the user asks to stop before confirmation, determine whether they want to accept the partial result or discard the session:
 
-- **Accept partial:** Summarize the settled decisions and unresolved branches. State that shared understanding is incomplete.
+- **Accept partial:** Summarize the settled decisions, unresolved branches, and any unverified facts. State that shared understanding is incomplete.
 - **Discard:** Confirm that the session's conclusions are abandoned.
 
 This skill interviews only. It does not implement the result, write files, or start another workflow. A calling skill may use the settled decisions after the session ends.

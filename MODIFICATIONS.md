@@ -8,25 +8,21 @@ The prompt and routing revisions draw on OpenAI's [Rethinking skills and prompts
 
 Github: https://github.com/cursor/plugins/tree/main/pstack/skills
 
-### pstack-principle-\* (23 skills)
+### Naming and invocation
 
-The 23 principle skills have `disable-model-invocation: true` removed so Codex and Claude Code can select applicable principles. `SYSTEM_AGENTS.md` uses task-specific selection rather than a mandatory catalog walkthrough.
+All pstack skills except `unslop` use the `pstack-` prefix. Each has Codex metadata. The 24 principles, supporting workflows and `unslop` allow automatic selection. `pstack-bro` remains explicit-only. `SYSTEM_AGENTS.md` selects principles independently for each task.
 
-Several principles also differ behaviorally:
+### pstack-principle-never-block-on-the-human
 
-- `build-the-lever` chooses automation when repetition or reproducible evidence justifies it. It allows existing tools and direct edits instead of requiring a new artifact for all nontrivial work.
-- `prove-it-works` matches verification to the claim, prefers existing checks, and stops after relevant and required checks pass. It distinguishes structural prompt validation from behavioral evaluation.
-- `sequence-verifiable-units` permits mechanical batches at meaningful verification boundaries and follows the project's Git workflow. It does not require a rebase or a check after every individual edit.
-- `never-block-on-the-human` preserves explicit approval rules and existing authorization while allowing scoped, reversible execution to continue.
-- `guard-the-context-window` supports filtered reads and optional delegation, and moves branch-specific detail behind contextual references.
-- `attack-the-premise` chooses evidence for the actual failing assumption. Actor imbalance is one diagnostic case rather than a required explanation for every repeated failure.
-- `encode-lessons-in-structure` targets demonstrated recurring mistakes, keeps enforcement proportional, and uses existing skills, `AGENTS.md`, or `CONTEXT.md` for durable guidance rather than personal memory notes.
+Adding or installing packages requires explicit user permission even when reversible. Prior permission for the same installation carries forward.
 
-The import helper generates temporary review copies. It does not overwrite local adaptations or copy style rules into `SYSTEM_AGENTS.md`.
+### Standalone workflows
+
+`pstack-no-prose` bundles a portable version of the evaluation playbook so it can run independently of `poteto-mode`. `pstack-benchmark-checklist` omits references to that workflow's performance playbooks. `pstack-ketchup` uses the available visualization tools.
 
 ### unslop
 
-It remains model-invocable because other skills call it as a workflow dependency. Its description targets substantive prose editing. The numbered style rules remain intact; `SYSTEM_AGENTS.md` keeps only a short baseline and a task-specific invocation.
+Its description targets substantive human-facing prose. The numbered style rules follow upstream. `SYSTEM_AGENTS.md` keeps a short baseline and a task-specific invocation.
 
 ## Matt Pocock skills
 
@@ -34,13 +30,11 @@ Github: https://github.com/mattpocock/skills/tree/main/skills
 
 ### domain-modeling
 
-Keeps the upstream practice of challenging ambiguous terms, checking them against the code, and updating `CONTEXT.md` as soon as meanings are settled. The adaptation changes the surrounding document model:
-
-- The skill's only domain-modeling paper trail is `CONTEXT.md`. Unlike the local upstream copy, it does not create or offer ADRs.
-- `CONTEXT-MAP.md` is treated as an existing routing mechanism. Creating or expanding one requires the user's permission rather than being inferred from repository size.
+- The skill records settled domain language in `GLOSSARY.md` and never creates or offers ADRs.
+- It uses an existing `GLOSSARY-MAP.md` to locate the right glossary. Creating or expanding the map requires the user's permission.
 - It can install a short domain-language instruction in an existing `AGENTS.md` or `CLAUDE.md` when the user asks to establish the practice.
 - It adds an explicit maintenance workflow for reviewing aliases, overloaded terms, stale concepts, and inconsistent relationships.
-- Its context format allows an optional relationships section and puts more emphasis on minimal edits, agreed language, and separation from implementation details.
+- Its glossary format allows an optional relationships section alongside the relationships expressed in definitions.
 
 ### grilling
 
@@ -57,13 +51,13 @@ Keeps the upstream design-tree model, frontier-based question rounds, recommenda
 
 This is a full redesign of upstream `grill-with-docs`. The upstream skill is a thin router that invokes `grilling` and `domain-modeling`, which can produce glossary entries and ADRs during the interview. The adaptation is an orchestrated workflow over `grilling` and `domain-modeling`:
 
-- It reads existing context and relevant code before and after the interview.
+- It reads the applicable glossary and relevant code before and after the interview.
 - It keeps all proposed documentation changes in the conversation until the design tree is closed and the user confirms the final summary.
-- It writes confirmed domain language to `CONTEXT.md`. It does not use ADRs.
+- It writes confirmed domain language to `GLOSSARY.md`. It does not use ADRs.
 - It can be selected through its description like an ordinary skill. The description distinguishes interviewing plus documentation from an interview alone. The local upstream copy disables model invocation and must be called explicitly.
 - A conflict found before writing reopens the interview and requires another confirmation.
 - Partial or discarded interviews do not change documentation.
-- Context documentation is updated only where the confirmed domain language belongs. The workflow does not create placeholder files and does not implement the design.
+- It updates only the glossary that owns the confirmed terms. The workflow does not create placeholder files or implement the design.
 
 ### writing-for-agents
 
@@ -75,35 +69,25 @@ The main `SKILL.md` now emphasizes task outcomes, precise discovery, conditional
 
 ### codebase-design
 
-Keeps the upstream deep-module vocabulary, deletion test, seam discipline, dependency categories, and design-it-twice comparison. The adaptation changes invocation and agent coordination:
-
-- Model invocation is enabled so other local skills can invoke it. The description targets module responsibilities and interface design.
-- Users can still invoke it explicitly in both Claude Code and Codex.
-- Design-it-twice uses parallel subagents when the agent supports them and sequential independent designs otherwise.
+The local description focuses discovery on module responsibilities and interface design. The design-it-twice workflow follows upstream.
 
 ### improve-codebase-architecture
 
 The adaptation makes the workflow portable and matches this repository's approved paper trail:
 
-- The grilling loop updates settled domain language only when `CONTEXT.md` already exists. It does not create the file.
+- The grilling loop updates settled domain language only when `GLOSSARY.md` already exists. It does not create the file or offer ADRs.
 - When exploring alternative interfaces for a deepening candidate, it calls `codebase-design` and runs that skill's design-it-twice workflow. It stops at design comparison and does not implement the refactor.
-- Codebase exploration uses ordinary tools. Delegation is optional and does not require a particular subagent command.
 - Every report uses the local `html-communication` skill for Tailwind CDN, Mermaid CDN, and visual-report guidance. The upstream temp-directory, browser-opening, and `HTML-REPORT.md` workflow is removed.
-- Model invocation is disabled for both Claude Code and Codex.
 
-## anti-slop
+### perfect-docs
 
-Github: https://github.com/dmmulroy/anti-slop/tree/main/skills/install-anti-slop
-
-### install-anti-slop
-
-The installation workflow, script, and bundled Oxlint plugin are unchanged. The local copy is explicit-only in Claude Code and Codex because it is a one-time repository setup skill.
+The redirect check can reuse an existing URL inventory or compare pages and heading anchors against the last published docs. It does not require committing a new URL list.
 
 ## tstack
 
 Github: https://github.com/t3dotgg/tstack/tree/main/skills
 
-`full-send`, `full-stop`, `sol-loop`, `file-pr`, `babysit-pr`, and `leaving-pr-comments` have no behavioral differences. `council`, `sol-loop`, `file-pr`, and `babysit-pr` gain `agents/openai.yaml` metadata for Codex, which upstream does not ship for them.
+All ten skills follow the upstream workflows. We add `agents/openai.yaml` metadata for Codex to `babysit-pr`, `catch-up`, `council`, `file-pr`, `sol-loop`, and `takeover`.
 
 ### council
 

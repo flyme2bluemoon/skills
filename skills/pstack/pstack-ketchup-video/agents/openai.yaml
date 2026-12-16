@@ -1,0 +1,4 @@
+interface:
+  display_name: "Ketchup Video"
+  short_description: "Recap progress in a short subtitled video"
+  default_prompt: "Use $pstack-ketchup-video to show what changed since my last message and list the decisions waiting for me."
