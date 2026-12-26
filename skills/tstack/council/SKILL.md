@@ -8,9 +8,10 @@ description: Trigger this if the user says 'council'.
 Before auditing, address outstanding PR comments, fix known issues, and run
 checks (skip fixes to code being replaced).
 
-Run three read-only delegates in parallel (one flagship model from each of
-three different providers at high reasoning effort, such as Claude Opus, GPT
-Sol, and Gemini 4 Neon, or whichever models the user names).
+Run three read-only delegates in parallel at high reasoning effort using
+Claude Opus, GPT Sol, and Gemini 4 Neon (or whichever models the user names;
+fall back to another flagship model from that provider only if a named default
+is unavailable).
 
 For code reviews or `council N`, ask each delegate for a score out of 10. Tell
 them to flag low-value or redundant tests and not deduct points for missing

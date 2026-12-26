@@ -91,7 +91,7 @@ All ten skills follow the upstream workflows. We add `agents/openai.yaml` metada
 
 ### council
 
-Updates the Gemini example model from `Gemini Pro` to `Gemini 4 Neon`.
+Makes `Claude Opus`, `GPT Sol`, and `Gemini 4 Neon` the default delegates (updating Gemini from `Gemini Pro` to `Gemini 4 Neon`) instead of illustrative examples of flagship models, falling back to another flagship model only when a named default is unavailable.
 
 ## Theo's SKILLS.md video
 
